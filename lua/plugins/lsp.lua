@@ -1,14 +1,5 @@
 return {
   {
-    "folke/neodev.nvim",
-    opts = {},
-    config = function()
-      require("neodev").setup({
-        -- add any options here, or leave empty to use the default settings
-      })
-    end
-  },
-  {
     'neovim/nvim-lspconfig',
     dependencies = {
       "folke/neodev.nvim",
@@ -141,7 +132,7 @@ return {
             --
             -- Further information about build-on save:
             -- https://zigtools.org/zls/guides/build-on-save/
-            enable_build_on_save = false,
+            enable_build_on_save = true,
             enable_argument_placeholders = false,
           }
         }
