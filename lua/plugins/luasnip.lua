@@ -132,7 +132,13 @@ return {
       s("std", fmta([[const std = @import("std");<cur>]], {
         cur = i(0),
       })),
+      s("iio", fmta([[const Io = std.Io;<cur>]], {
+        cur = i(0),
+      })),
       s("ip", fmta([[const print = std.debug.print;<cur>]], {
+        cur = i(0),
+      })),
+      s("ti", fmta([[const testing = std.testing;<cur>]], {
         cur = i(0),
       })),
 
@@ -158,6 +164,9 @@ return {
       s("al", fmta("allocator: std.mem.Allocator<cur>", {
         cur = i(0),
       })),
+      s("io", fmta("io: Io<cur>", {
+        cur = i(0),
+      })),
       s("l", fmta([[print("<log>\n", .{<args>});<cur>]], {
         log = i(1),
         args = i(2),
@@ -178,14 +187,17 @@ return {
         ret = i(3),
         cur = i(0),
       })),
+      s("ni", fmta([[@panic("not implemented");<cur>]], {
+        cur = i(0),
+      })),
 
       s("te", fmta("try testing.expectEqual(<expect>, <actual>);", {
-        actual = i(1),
-        expect = i(0),
+        actual = i(0),
+        expect = i(1),
       })),
       s("ter", fmta("try testing.expectError(<expect>, <actual>);", {
-        actual = i(1),
-        expect = i(0),
+        actual = i(0),
+        expect = i(1),
       })),
     })
 
@@ -421,13 +433,7 @@ update-submodules:
         name = i(1),
         cur = i(0)
       })),
-      s("al", fmta('allocator<cur>', {
-        cur = i(0)
-      })),
-      s("alc", fmta('allocator := context.allocator<cur>', {
-        cur = i(0)
-      })),
-      s("all", fmta('allocator: runtime.Allocator<cur>', {
+      s("al", fmta('allocator: runtime.Allocator<cur>', {
         cur = i(0)
       })),
       s("ca", fmta("context.allocator<cur>", {
